@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Bonabola — Hemos encontrado tu pala perfecta</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap');
+
+  * { box-sizing: border-box; }
+  body { margin:0; padding:0; background:#000000; font-family:'Inter', Arial, sans-serif; }
+
+  .backdrop { padding: 56px 20px; background:#000000; }
+  .email-wrap { max-width: 560px; margin: 0 auto; }
+
+  .wordmark {
+    text-align:center; font-family:'Cormorant Garamond', serif; font-size:20px;
+    letter-spacing:4px; color:#ffffff; margin-bottom:36px; text-transform:uppercase; font-weight:500;
+  }
+
+  .top-title {
+    text-align:center; font-family:'Cormorant Garamond', serif; font-size:30px; line-height:1.25;
+    color:#ffffff; margin:0 0 32px; font-weight:600; letter-spacing:0.5px;
+  }
+
+  .card { background:#f5f1ea; border-radius:28px; padding:44px 36px; margin-bottom:20px; }
+  .card p { color:#1a1a1a; font-size:15px; line-height:1.7; margin:0 0 16px; }
+  .card h2 { font-family:'Cormorant Garamond', serif; font-size:24px; color:#1a1a1a; margin:0 0 18px; font-weight:600; }
+  .greeting-name { font-family:'Cormorant Garamond', serif; font-size:26px; color:#1a1a1a; margin:0 0 20px; font-weight:600; }
+
+  .dash-list { margin:0; padding:0; list-style:none; }
+  .dash-list li { color:#1a1a1a; font-size:14px; line-height:1.8; padding-left:20px; position:relative; margin-bottom:6px; }
+  .dash-list li:before { content:"—"; position:absolute; left:0; color:#1a1a1a; }
+
+  .check-list { margin:0; padding:0; list-style:none; }
+  .check-list li { color:#1a1a1a; font-size:14px; line-height:1.8; padding-left:22px; position:relative; margin-bottom:8px; }
+  .check-list li:before { content:"✓"; position:absolute; left:0; color:#000; font-weight:700; }
+
+  /* === Panel reveal === */
+  .glass-reveal {
+    position:relative; border-radius:32px; padding:52px 40px; text-align:center; margin-bottom:20px;
+    background: rgba(245,241,234,0.14);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    backdrop-filter: blur(24px) saturate(160%);
+    border:1px solid rgba(255,255,255,0.35);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.4);
+  }
+  .eyebrow { font-size:11px; letter-spacing:3px; text-transform:uppercase; color:rgba(245,241,234,0.65); margin-bottom:14px; }
+  .model-name { font-family:'Cormorant Garamond', serif; font-size:44px; color:#f5f1ea; margin:6px 0 4px; font-weight:600; letter-spacing:1px; }
+  .subhead { font-size:14px; color:rgba(245,241,234,0.7); margin:0; }
+
+  .section-label { font-size:11px; letter-spacing:2px; color:#000; text-transform:uppercase; margin-bottom:6px; font-weight:600; }
+  .section-title { font-family:'Cormorant Garamond', serif; font-size:28px; color:#1a1a1a; margin:0 0 4px; font-weight:600; }
+  .section-kicker { font-size:14px; color:#666666; font-style:italic; margin:0 0 18px; }
+
+  /* === EN RESUMEN — grid de beneficios, panel de cristal === */
+  .benefits-card {
+    position:relative; border-radius:28px; padding:40px 28px; margin-bottom:20px; text-align:center;
+    background: rgba(245,241,234,0.14);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    backdrop-filter: blur(24px) saturate(160%);
+    border:1px solid rgba(255,255,255,0.35);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.4);
+  }
+  .benefits-title { font-family:'Cormorant Garamond', serif; font-size:26px; color:#f5f1ea; margin:0 0 4px; font-weight:600; }
+  .benefits-sub { font-size:12px; color:rgba(245,241,234,0.6); margin:0 0 28px; }
+
+  .benefits-grid { display:table; width:100%; border-collapse:separate; border-spacing:0 18px; }
+  .benefit-row { display:table-row; }
+  .benefit-icon-cell { display:table-cell; width:56px; vertical-align:top; padding-right:14px; }
+  .benefit-text-cell { display:table-cell; vertical-align:top; text-align:left; }
+
+  .icon-badge {
+    width:44px; height:44px; border-radius:50%;
+    background: rgba(235,253,174,0.12);
+    border:1px solid rgba(235,253,174,0.55);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .icon-badge svg { width:20px; height:20px; }
+
+  .benefit-label { font-size:14px; color:#f5f1ea; font-weight:600; margin:0 0 2px; }
+  .benefit-desc { font-size:13px; color:rgba(245,241,234,0.65); margin:0; line-height:1.5; }
+
+  .spec-table { width:100%; border-collapse:collapse; margin-top:6px; }
+  .spec-table td { padding:10px 0; border-bottom:1px solid rgba(26,26,26,0.1); font-size:14px; color:#1a1a1a; }
+  .spec-table td:last-child { text-align:right; font-weight:600; }
+
+  .color-list { list-style:none; padding:0; margin:14px 0 0; }
+  .color-list li { font-size:14px; color:#1a1a1a; padding:8px 0; border-bottom:1px solid rgba(26,26,26,0.08); }
+
+  .cta-wrap { text-align:center; margin-top:28px; }
+  .cta-btn {
+    display:inline-block; padding:16px 44px; border-radius:999px; text-decoration:none;
+    background: linear-gradient(180deg, rgba(235,253,174,0.9), rgba(235,253,174,0.65));
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border:1px solid rgba(235,253,174,0.9); color:#000000; font-size:13px; letter-spacing:1.5px;
+    text-transform:uppercase; font-weight:700;
+    box-shadow: 0 4px 20px rgba(235,253,174,0.35), inset 0 1px 0 rgba(255,255,255,0.6);
+  }
+
+  .footer { text-align:center; margin-top:32px; font-size:11px; color:rgba(255,255,255,0.4); letter-spacing:1px; }
+</style>
+</head>
+<body>
+
+<div class="backdrop">
+  <div class="email-wrap">
+    <div class="wordmark">Bonabola</div>
+    <p class="top-title">Hemos encontrado<br>tu pala perfecta</p>
+
+    <!-- INTRO -->
+    <div class="card">
+      <p class="greeting-name">Hola Nuria,</p>
+      <p>Gracias por contarnos cómo juegas.</p>
+      <p style="margin-bottom:0;">Hemos analizado las respuestas que nos dejaste en el formulario y nuestro equipo ha encontrado la configuración que mejor se adapta a tu forma de jugar.</p>
+    </div>
+
+    <!-- ESTO ES LO QUE NOS CONTASTE -->
+    <div class="card">
+      <h2>Esto es lo que nos contaste</h2>
+      <ul class="dash-list">
+        <li>Ganas los puntos colocando la bola y construyendo el punto.</li>
+        <li>Defiendes con seguridad desde el fondo de la pista y respondes bien en la volea.</li>
+        <li>Buscas una pala cómoda que te permita jugar durante horas sin castigar el brazo.</li>
+      </ul>
+    </div>
+
+    <!-- REVEAL -->
+    <div class="glass-reveal">
+      <div class="eyebrow">Tu pala es la</div>
+      <div class="model-name">Hepta Soft</div>
+      <p class="subhead">La combinación que mejor encaja con tu juego.</p>
+    </div>
+
+    <!-- EL MODELO -->
+    <div class="card">
+      <p class="section-label">El modelo</p>
+      <p class="section-title">Hepta</p>
+      <p class="section-kicker">Para quien controla el punto.</p>
+      <p>Su forma heptagonal y su balance medio acercan el peso a la mano, consiguiendo una pala muy manejable y fácil de mover.</p>
+      <p style="margin-bottom:0;">Está diseñada para jugadores que priorizan el control, construyen el punto con paciencia y buscan una respuesta precisa en cada golpe.</p>
+    </div>
+
+    <!-- LA DUREZA -->
+    <div class="card">
+      <p class="section-label">La dureza</p>
+      <p class="section-title">Soft</p>
+      <p class="section-kicker">El confort por encima de todo.</p>
+      <p>Es la dureza más cómoda de la gama Bonabola.</p>
+      <p>Absorbe mejor el impacto, reduce las vibraciones y ofrece un punto dulce más amplio, facilitando un golpeo más estable y permisivo.</p>
+      <p style="margin-bottom:0;">La combinación de Hepta + Soft proporciona un equilibrio perfecto entre control, comodidad y facilidad de juego.</p>
+    </div>
+
+    <!-- EN RESUMEN — GRÁFICO -->
+    <div class="benefits-card">
+      <p class="benefits-title">En resumen</p>
+      <p class="benefits-sub">Tu Hepta Soft te aporta</p>
+
+      <div class="benefits-grid">
+        <div class="benefit-row">
+          <div class="benefit-icon-cell">
+            <div class="icon-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#ebfdae" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.3"/></svg>
+            </div>
+          </div>
+          <div class="benefit-text-cell">
+            <p class="benefit-label">Más control</p>
+            <p class="benefit-desc">Para construir cada punto con confianza.</p>
+          </div>
+        </div>
+        <div class="benefit-row">
+          <div class="benefit-icon-cell">
+            <div class="icon-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#ebfdae" stroke-width="1.6"><path d="M12 21s-7-4.35-7-10.5A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 7 4.5C19 16.65 12 21 12 21z"/></svg>
+            </div>
+          </div>
+          <div class="benefit-text-cell">
+            <p class="benefit-label">Máxima comodidad</p>
+            <p class="benefit-desc">Gracias a una absorción del impacto superior.</p>
+          </div>
+        </div>
+        <div class="benefit-row">
+          <div class="benefit-icon-cell">
+            <div class="icon-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#ebfdae" stroke-width="1.6"><ellipse cx="12" cy="12" rx="7" ry="9"/></svg>
+            </div>
+          </div>
+          <div class="benefit-text-cell">
+            <p class="benefit-label">Punto dulce amplio</p>
+            <p class="benefit-desc">Para jugar con mayor seguridad.</p>
+          </div>
+        </div>
+        <div class="benefit-row">
+          <div class="benefit-icon-cell">
+            <div class="icon-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#ebfdae" stroke-width="1.6"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+          <div class="benefit-text-cell">
+            <p class="benefit-label">Gran manejabilidad</p>
+            <p class="benefit-desc">Para reaccionar más rápido en cada bola.</p>
+          </div>
+        </div>
+        <div class="benefit-row">
+          <div class="benefit-icon-cell">
+            <div class="icon-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#ebfdae" stroke-width="1.6"><path d="M3 12c1.5-3 3-3 4.5 0s3 3 4.5 0 3-3 4.5 0 3 3 4.5 0" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+          <div class="benefit-text-cell">
+            <p class="benefit-label">Menos vibraciones</p>
+            <p class="benefit-desc">Para cuidar codo, hombro y muñeca.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUE VAS A NOTAR -->
+    <div class="card">
+      <h2>¿Qué vas a notar en la pista?</h2>
+      <ul class="check-list">
+        <li>Defenderás con mayor seguridad incluso en golpes exigentes.</li>
+        <li>Tendrás una pala más fácil de mover en voleas y cambios rápidos.</li>
+        <li>Sentirás un golpeo más cómodo y estable durante todo el partido.</li>
+        <li>Ganarás confianza al mantener el control incluso cuando la bola no impacte exactamente en el centro.</li>
+        <li style="margin-bottom:0;">Podrás jugar durante más tiempo con menos fatiga y mejores sensaciones.</li>
+      </ul>
+    </div>
+
+    <!-- MODELO / PESO -->
+    <div class="card">
+      <table class="spec-table">
+        <tr><td>Modelo</td><td>Hepta Soft</td></tr>
+        <tr><td>Peso</td><td>300 g</td></tr>
+      </table>
+    </div>
+
+    <!-- COLOR -->
+    <div class="card">
+      <h2 style="margin-bottom:2px;">Elige tu color</h2>
+      <p style="margin-top:10px;">Tu Hepta Soft está disponible en cuatro acabados. Todos ofrecen exactamente las mismas prestaciones y tienen el mismo precio.</p>
+      <ul class="color-list">
+        <li>Blanco</li>
+        <li>Champagne</li>
+        <li>Plata</li>
+        <li>Gris Antracita</li>
+      </ul>
+    </div>
+
+    <div class="cta-wrap">
+      <a href="#" class="cta-btn">Comprar mi Hepta Soft</a>
+    </div>
+
+    <div class="footer">HECHO A MANO EN ESPAÑA</div>
+  </div>
+</div>
+
+</body>
+</html>
